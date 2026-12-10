@@ -22,7 +22,12 @@ public class UtilizadorService {
                 new ResponseStatusException(HttpStatus.NOT_FOUND, "Utilizador não encontrado"));
     }
 
-    public Utilizador criar(Utilizador u) {return repository.save(u); }
+    public Utilizador criar(Utilizador u) {
+        if( u.getNome() == null || u.getNome().isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "o nome é obrigatório");
+        }
+        return repository.save(u);
+    }
 
     @Transactional
     public Utilizador atualizar(Long id, Utilizador novo){
@@ -34,6 +39,7 @@ public class UtilizadorService {
     public void apagar(Long id) {
         repository.delete(obter(id));
     }
+
     public List<Utilizador> listar() {
         return repository.findAll();
     }

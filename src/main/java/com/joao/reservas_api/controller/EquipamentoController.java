@@ -9,7 +9,7 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
 
 @RestController
-@RequestMapping("/equipamento")
+@RequestMapping("/equipamentos")
 public class EquipamentoController {
 
     private final EquipamentoService service;
