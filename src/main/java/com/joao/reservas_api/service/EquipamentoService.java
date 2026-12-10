@@ -17,7 +17,7 @@ public class EquipamentoService {
         this.repository= repository;
     }
 
-    public List<Equipamento> Listar() {
+    public List<Equipamento> listar() {
         return repository.findAll();
     }
 
@@ -27,6 +27,9 @@ public class EquipamentoService {
     }
 
     public Equipamento criar(Equipamento e){
+        if (e.getNome() == null || e.getNome().isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "O nome é obrigatório");
+        }
         return repository.save(e);
     }
 
@@ -37,5 +40,9 @@ public class EquipamentoService {
         e.setDescricao(novo.getDescricao());
         e.setAtivo(novo.isAtivo());
         return e; // o Hibernate faz o UPDATE sozinho no fim da transação
+    }
+
+    public void apagar(Long id){
+        repository.delete(obter(id));
     }
 }
